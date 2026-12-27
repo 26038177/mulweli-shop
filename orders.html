@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><title>My Orders</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Arial;padding:20px;background:#f7f7f7}.box{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}input,button{padding:12px;font-size:16px;border-radius:8px}button{background:#16a34a;color:white;border:none;font-weight:bold}.status{color:#16a34a;font-weight:bold}</style></head>
+<body><h1 id="title" style="color:#16a34a;text-align:center">Track My Order</h1>
+<p><a href="index.html">← Back to Shop</a></p>
+<div class="box"><p>Enter email you used to order:</p><input id="email" placeholder="Your email" style="width:70%"> <button onclick="load()">Track</button></div>
+<div id="activeBox"><h2>Active Orders</h2><div id="active"></div></div>
+<div id="historyBox"><h2>Order History (Delivered)</h2><div id="history"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+let view=new URLSearchParams(location.search).get('view');
+if(view=='history'){document.getElementById('activeBox').style.display='none';document.getElementById('title').innerText='Order History';}
+if(view=='track'){document.getElementById('historyBox').style.display='none';document.getElementById('title').innerText='Track Parcel';}
+firebase.initializeApp({apiKey:"AIzaSyCeaMHaib9VY20hSCE4_xGQ9w_fCwLMSc",authDomain:"mulweli-suthi-shopping-centre.firebaseapp.com",projectId:"mulweli-suthi-shopping-centre",storageBucket:"mulweli-suthi-shopping-centre.firebasestorage.app",messagingSenderId:"946786871742",appId:"1:946786871742:web:0d781f2539ff473f52f92c"});
+let db=firebase.firestore();
+let saved=localStorage.getItem('trackEmail');if(saved){document.getElementById('email').value=saved;load();}
+function load(){let email=document.getElementById('email').value.trim();if(!email){alert('Enter email');return;}localStorage.setItem('trackEmail',email);db.collection('orders').where('email','==',email).onSnapshot(function(snap){let active='',history='';snap.forEach(function(doc){let o=doc.data();let items=(o.items||[]).map(function(i){return i.name+' x'+i.qty+' - R'+(i.price*i.qty);}).join('<br>');let card='<div class="box"><b>Order #'+(o.orderId||'')+'</b><br>'+items+'<br><b>Total: R'+o.total+'</b><br>Payment: '+o.payment+'<br>Status: <span class="status">'+o.status+'</span></div>';if(o.status=='Delivered'){history+=card;}else{active+=card;}});document.getElementById('active').innerHTML=active||'<p>No active orders</p>';document.getElementById('history').innerHTML=history||'<p>No delivered orders yet</p>';},function(e){alert(e.message);});}
+</script></body></html>

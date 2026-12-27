@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><title>Admin</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:Arial;padding:20px;background:#f7f7f7}.box{background:white;padding:20px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}input,select,button{padding:12px;font-size:16px;border-radius:8px}button{background:#16a34a;color:white;border:none;font-weight:bold}</style></head>
+<body><h1 style="color:#16a34a;text-align:center">Admin Orders</h1>
+<div id="login" class="box" style="max-width:400px;margin:auto"><p>Enter password</p><input id="pass" type="password" style="width:90%"><br><br><button onclick="login()">Login</button></div>
+<div id="orders"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyCeaMHaib9VY20hSCE4_xGQ9w_fCwLMSc",authDomain:"mulweli-suthi-shopping-centre.firebaseapp.com",projectId:"mulweli-suthi-shopping-centre",storageBucket:"mulweli-suthi-shopping-centre.firebasestorage.app",messagingSenderId:"946786871742",appId:"1:946786871742:web:0d781f2539ff473f52f92c"});
+let db=firebase.firestore();
+function login(){if(document.getElementById('pass').value!='1234'){alert('Wrong password');return;}document.getElementById('login').style.display='none';load();}
+function load(){db.collection('orders').orderBy('createdAt','desc').onSnapshot(function(snap){let html='';snap.forEach(function(doc){let o=doc.data();let items=(o.items||[]).map(function(i){return i.name+' x'+i.qty+' - R'+(i.price*i.qty);}).join('<br>');html+='<div class="box"><b>Order #'+(o.orderId||'')+'</b><br>'+o.name+'<br>'+o.email+'<br>'+o.phone+'<br>'+o.address+'<br><br>'+items+'<br><b>Total: R'+o.total+'</b><br>Payment: '+o.payment+'<br><br>Status: <select onchange="changeStatus(\''+doc.id+'\',this.value)"><option '+(o.status=='Submitted'?'selected':'')+'>Submitted</option><option '+(o.status=='Preparing'?'selected':'')+'>Preparing</option><option '+(o.status=='On the way'?'selected':'')+'>On the way</option><option '+(o.status=='Delivered'?'selected':'')+'>Delivered</option></select></div>';});document.getElementById('orders').innerHTML=html||'<p>No orders</p>';});}
+function changeStatus(id,status){db.collection('orders').doc(id).update({status:status}).then(function(){alert('Status changed to '+status);});}
+</script></body></html>
