@@ -1,0 +1,210 @@
+/* body = whole page. This is a CSS comment */
+body {
+  /* font-family = type of letters */
+  font-family: Arial, sans-serif;
+  /* margin: 0 = remove white space around edge */
+  margin: 0;
+  /* background = page colour. #f4f4f4 is light grey */
+  background: #f4f4f4;
+}
+
+/* header = top part with shop name */
+header {
+  /* background: purple colour */
+  background: #7c9a1b;
+  /* color = letter colour, white */
+  color: white;
+  /* text-align: center = put words in middle */
+  text-align: center;
+  /* padding = space inside the box */
+  padding: 20px;
+}
+/* nav a = links inside menu */
+nav a {
+  color: white;
+  /* text-decoration: none = remove underline */
+  text-decoration: none;
+  /* margin = space outside, between links */
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+/* h2 = Our Clothes heading */
+h2 {
+  text-align: center;
+}
+
+/* .products = section with class="products". Dot . means class */
+.products {
+  /* display: flex = put boxes side by side */
+  display: flex;
+  /* gap = space between boxes */
+  gap: 20px;
+  /* justify-content: center = boxes in middle */
+  justify-content: center;
+  padding: 20px;
+  /* flex-wrap: wrap = if phone is small, boxes go down */
+  flex-wrap: wrap;
+}
+
+/* .card = each clothing box */
+.card {
+  background: white;
+  color: #333;
+  padding: 20px;
+  text-align: center;
+  /* border-radius = round corners */
+  border-radius: 10px;
+  width: 200px;
+}
+/* button = Add to Cart button */
+button {
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  /* cursor: pointer = mouse hand when you touch it */
+  cursor: pointer;
+}
+/* footer = bottom part, same name as <footer> in HTML */
+footer {
+  /* background = colour behind the words, dark grey */
+  background: #333;
+  /* color = colour of the letters, white */
+  color: white;
+  /* text-align = where words stand, center = middle */
+  text-align: center;
+  /* padding = space inside the box, 15px top/bottom/left/right */
+  padding: 15px;
+  /* margin-top = space above footer, push it down from clothes */
+  margin-top: 30px;
+}
+/* } = footer style ends here */
+/* .search-box = box holding search input and button */
+.search-box {
+  /* text-align: center = put search in middle of page */
+  text-align: center;
+  /* margin = space outside box. 20px top/bottom, 0 left/right */
+  margin: 20px 0;
+}
+
+/* #searchInput = typing box. # means id name */
+#searchInput {
+  /* padding = space inside typing box, so words not touch edge */
+  padding: 10px;
+  /* width = how wide typing box is */
+  width: 250px;
+  /* border-radius = round corners */
+  border-radius: 20px;
+  /* border = line around box. none = no line */
+  border: none;
+}
+
+/* #searchBtn = search button only */
+#searchBtn {
+  /* background = button colour. yellow from your book */
+  background: yellow;
+  /* color = colour of word Search. black so we can see on yellow */
+  color: black;
+  /* padding = space inside button. 10px top/bottom, 20px left/right = short button */
+  padding: 10px 20px;
+  /* border = line around button. none = no line */
+  border: none;
+  /* border-radius = round corners */
+  border-radius: 20px;
+  /* cursor: pointer = mouse hand when touching button */
+  cursor: pointer;
+  /* font-weight: bold = thick letters */
+  font-weight: bold;
+}
+/* #menuBtn = ☰ button */
+#menuBtn {
+  /* background = yellow button from your book */
+  background: yellow;
+  /* color = ☰ colour black */
+  color: black;
+  /* padding = space inside. 10px top/bottom, 15px left/right = short button */
+  padding: 10px 15px;
+  /* border: none = no line around */
+  border: none;
+  /* border-radius = round corners */
+  border-radius: 10px;
+    margin: 10px;
+  display: block;
+  margin-right: auto;
+
+  /* font-size = how big ☰ is */
+  font-size: 24px;
+  /* cursor: pointer = mouse hand */
+  cursor: pointer;
+  /* margin = space outside button */
+  margin: 10px;
+}
+
+/* .menu = menu box with 3 page links */
+.menu {
+  /* display: none = hide menu first, until ☰ pressed */
+  display: none;
+  /* background = menu colour */
+  background: white;
+  /* padding = space inside menu */
+  padding: 10px;
+  /* text-align: center = links in middle */
+  text-align: center;
+}
+
+/* .menu a = links inside menu only */
+.menu a {
+  /* display: block = each link on its own line */
+  display: block;
+  /* padding = space inside link, easy to press */
+  padding: 10px;
+  /* color = link words colour */
+  color: black;
+  /* text-decoration: none = remove underline */
+  text-decoration: none;
+  /* font-weight: bold = thick letters */
+  font-weight: bold;
+}
+
+/* .menu.show = menu when JavaScript adds show name */
+.menu.show {
+  /* display: block = show menu */
+  display: block;
+} 
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.card select {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+}
+.menu a{
+  display:inline-block;
+  background:white;
+  color:black;
+  padding:10px 16px;
+  margin:5px;
+  border-radius:20px;
+  font-weight:bold;
+  text-decoration:none;
+}
+.menu a:hover{
+  background:#ffe0ec;
+}
+.menu a[href="cart.html"],
+.menu a[href="checkout.html"]{
+  background:yellow;
+  color:black;
+}
+.menu a[href="index.html"],
+.menu a[href="cart.html"],
+.menu a[href="checkout.html"]{
+  background:yellow;
+  color:black;
+} 
